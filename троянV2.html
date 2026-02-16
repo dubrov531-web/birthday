@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>С днём рождения!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #121212;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: #1E1E1E;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+        
+        /* Главный экран */
+        h1 {
+            color: #FFB6C1;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        
+        .message-box {
+            background: #2A2A2A;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            border: 1px solid #333;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .message-text {
+            color: #E0E0E0;
+            font-size: 24px;
+            line-height: 1.5;
+            transition: opacity 0.3s;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            background: #FF4081;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border: 1px solid #FF7096;
+        }
+        
+        .button:hover {
+            transform: scale(1.02);
+            background: #E91E63;
+        }
+        
+        .button:active {
+            transform: scale(0.98);
+        }
+        
+        .secret-button {
+            background: #9C27B0;
+            border-color: #BA68C8;
+        }
+        
+        .secret-button:hover {
+            background: #7B1FA2;
+        }
+        
+        /* Секретный экран */
+        .secret-section {
+            display: none;
+        }
+        
+        .secret-header {
+            color: #FFB6C1;
+            font-size: 24px;
+            text-align: center;
+            margin: 30px 0 20px 0;
+            font-weight: bold;
+        }
+        
+        .photo-container {
+            background: #2A2A2A;
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid #333;
+            margin-bottom: 20px;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 303/458;
+            background: #333;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .photo-caption {
+            color: #E0E0E0;
+            font-size: 18px;
+            text-align: center;
+            padding: 12px;
+            background: #1E1E1E;
+            border-radius: 60px;
+            border: 1px solid #333;
+        }
+        
+        .back-hint {
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Главный экран (виден сначала) -->
+        <div id="mainScreen">
+            <h1>С днем рождения!!!=)</h1>
+            
+            <div class="message-box">
+                <div class="message-text" id="messageText"></div>
+            </div>
+            
+            <button class="button" id="hugButton">кто я?</button>
+            <button class="button secret-button" id="secretButton">это еще че такоее</button>
+        </div>
+        
+        <!-- Секретный экран (скрыт сначала) -->
+        <div id="secretScreen" style="display: none;">
+            <div class="secret-header">эта ваще че такоеее</div>
+            
+            <div class="photo-container">
+                <div class="photo-frame" id="photoFrame">
+                    <img id="secretImage" src="" alt="Фото">
+                </div>
+                <div class="photo-caption" id="captionText">тапаем - тапаем хамстер</div>
+            </div>
+            
+            <div class="back-hint">⬅️ это сюда жми если обратно надо типа ок да поняла (она не работает)</div>
+        </div>
+    </div>
+
+    <script>
+        // Твои фразы из MainActivity.kt
+        const hugs = [
+            "самая",
+            "присамая",
+            "мега",
+            "ультра",
+            "дупер",
+            "супер",
+            "лучшая",
+            "сестрюха",
+            "на свете",
+            "люблю",
+            "уважаю",
+            "😘"
+        ];
+        
+        // Твои подписи из SecretActivity.kt
+        const captions = [
+            "не знаю что еще сделать",
+            "поэтому вставлю",
+            "парочку",
+            "фоточек"
+        ];
+        
+        // ЗДЕСЬ ВСТАВЬ ССЫЛКИ НА ФОТКИ
+        // Загрузи фото на imgbb.com и вставь ссылки сюда
+        const photos = [
+            "https://i.ibb.co/R4gcnxsF/photo1.png",
+            "https://i.ibb.co/zVHPYDFW/photo2.png",
+            "https://i.ibb.co/yn3TrKvk/photo3.png",
+            "https://i.ibb.co/Q72gJhWG/photo4.png",
+        ];
+        
+        let hugIndex = 0;
+        let photoIndex = 0;
+        
+        // Элементы
+        const mainScreen = document.getElementById('mainScreen');
+        const secretScreen = document.getElementById('secretScreen');
+        const messageText = document.getElementById('messageText');
+        const hugButton = document.getElementById('hugButton');
+        const secretButton = document.getElementById('secretButton');
+        const secretImage = document.getElementById('secretImage');
+        const captionText = document.getElementById('captionText');
+        const photoFrame = document.getElementById('photoFrame');
+        
+        // Показываем первую фразу сразу (как в приложении)
+        messageText.textContent = hugs[0];
+        hugIndex = 1; // следующая будет вторая
+        
+        // Кнопка "кто я?" — листает фразы по порядку
+        hugButton.addEventListener('click', () => {
+            messageText.textContent = hugs[hugIndex];
+            hugIndex = (hugIndex + 1) % hugs.length;
+        });
+        
+        // Кнопка "это еще че такоее" — открывает секретный экран
+        secretButton.addEventListener('click', () => {
+            mainScreen.style.display = 'none';
+            secretScreen.style.display = 'block';
+            updatePhoto(0);
+        });
+        
+        // Нажатие на фото — листает фото и подписи
+        photoFrame.addEventListener('click', () => {
+            photoIndex = (photoIndex + 1) % photos.length;
+            updatePhoto(photoIndex);
+        });
+        
+        // Функция обновления фото и подписи
+        function updatePhoto(index) {
+            secretImage.src = photos[index];
+            captionText.textContent = captions[index];
+        }
+        
+        // Чтобы кнопка "Назад" в браузере возвращала на главный экран
+        window.addEventListener('popstate', () => {
+            if (secretScreen.style.display === 'block') {
+                secretScreen.style.display = 'none';
+                mainScreen.style.display = 'block';
+            }
+        });
+        
+        // Инициализация для работы кнопки назад
+        history.pushState({}, '');
+    </script>
+</body>
+</html>
